@@ -1,0 +1,7 @@
+name: rider_dropout
+description: 6 of 20 riders (chosen by the seed) go offline at 18:30, just before dinner. They finish what is in their bag first.
+start: "08:00"
+end: "23:00"
+fleet: {riders: 20, capacity: 4}
+disruptions:
+  - {type: rider_dropout, start: "18:30", count: 6}

@@ -1,0 +1,8 @@
+name: road_closure
+description: SIMULATED closure of the main roads within 450 m of a point just west of the Koramangala store, 18:00-21:00. Local streets stay open.
+start: "08:00"
+end: "23:00"
+fleet: {riders: 20, capacity: 4}
+disruptions:
+  # Not centred on the store: that closed its only way in and cut it off (tests/test_scenarios.py guards this).
+  - {type: road_closure, start: "18:00", end: "21:00", lat: 12.9352, lon: 77.6208, radius_m: 450, classes: [primary, secondary], label: main roads west of Koramangala store}

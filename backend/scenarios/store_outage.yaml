@@ -1,0 +1,7 @@
+name: store_outage
+description: The busiest store (Koramangala, SAMPLE) goes dark 19:00-20:30. New orders re-home to the next-nearest open store.
+start: "08:00"
+end: "23:00"
+fleet: {riders: 20, capacity: 4}
+disruptions:
+  - {type: store_outage, store: koramangala, start: "19:00", end: "20:30"}

@@ -1,0 +1,5 @@
+name: normal
+description: A typical SIMULATED weekday, 08:00-23:00. Dinner peak 19:00-21:00 comes from the demand profile.
+start: "08:00"
+end: "23:00"
+fleet: {riders: 20, capacity: 4}

@@ -1,0 +1,7 @@
+name: rain
+description: SIMULATED rain all day. Every road is 1.4x slower and people order 1.2x more.
+start: "08:00"
+end: "23:00"
+fleet: {riders: 20, capacity: 4}
+demand: {multiplier: 1.2}
+traffic: {speed_scale: 1.4}
