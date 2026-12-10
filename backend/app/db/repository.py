@@ -169,3 +169,29 @@ def load_playback(run_id: int) -> dict:
         "stores": stores, "trips": json.loads(gzip.decompress(blob)), "orders": orders,
         "events": events, "metrics": metrics,
     }
+
+
+# ----------------------------------------------------------------------------- read-only queries for the ops copilot
+# These touch only `events` and `metric_snapshots`, always filtered to one run, always parameterised.
+def metric_rows(run_id: int, t0: float, t1: float) -> list[tuple[int, float, dict]]:
+    with session_scope() as s:
+        return [tuple(r) for r in s.execute(
+            select(MetricSnapshot.seq, MetricSnapshot.t, MetricSnapshot.metrics)
+            .where(MetricSnapshot.run_id == run_id, MetricSnapshot.t >= t0, MetricSnapshot.t <= t1)
+            .order_by(MetricSnapshot.seq))]
+
+
+def event_rows(run_id: int, t0: float, t1: float, types: list[str], limit: int) -> list[tuple[int, float, str, dict]]:
+    with session_scope() as s:
+        return [tuple(r) for r in s.execute(
+            select(EventRow.seq, EventRow.t, EventRow.type, EventRow.payload)
+            .where(EventRow.run_id == run_id, EventRow.t >= t0, EventRow.t <= t1, EventRow.type.in_(types))
+            .order_by(EventRow.seq).limit(limit))]
+
+
+def event_counts(run_id: int, t0: float, t1: float) -> list[tuple[str, int]]:
+    with session_scope() as s:
+        return [tuple(r) for r in s.execute(
+            select(EventRow.type, func.count())
+            .where(EventRow.run_id == run_id, EventRow.t >= t0, EventRow.t <= t1)
+            .group_by(EventRow.type).order_by(EventRow.type))]

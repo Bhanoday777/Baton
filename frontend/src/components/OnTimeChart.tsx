@@ -25,7 +25,8 @@ export function OnTimeChart({ series, start, end, height }: { series: Series[]; 
 
   const shown = rows.filter((r) => r.t <= t);
   const ticks: number[] = [];
-  for (let h = Math.ceil(start / 14400) * 14400; h <= end; h += 14400) ticks.push(h); // every 4 hours
+  const step = end - start > 6 * 3600 ? 14400 : 1800; // every 4 hours, or half-hourly for a short run
+  for (let h = Math.ceil(start / step) * step; h <= end; h += step) ticks.push(h);
   // fit the y-axis to the whole day so lines do not rescale while playing
   const lowest = Math.min(100, ...rows.flatMap((r) => series.map((s) => r[s.name] ?? 100)));
   const floor = Math.max(0, Math.floor((lowest - 5) / 10) * 10);

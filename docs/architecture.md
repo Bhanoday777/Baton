@@ -40,3 +40,13 @@ GET /api/runs/{id}/playback <--- repository.load_playback <--- metric_snapshots,
 OpenFreeMap tiles --------------------------> map/style.ts (MapLibre basemap)
 ```
 No routing or dispatch logic in the browser: it interpolates positions between recorded `[lon, lat, t]` waypoints.
+
+## Phase 6: optional ops copilot
+
+```
+question --> POST /api/runs/{id}/ask --> copilot/agent.py <--> copilot/llm.py (Ollama or Gemini)
+                                              |
+                                        copilot/tools.py (validated) --> repository: events, metric_snapshots only
+                                              |
+                          answer shown only if every cited row id was returned by a tool
+```

@@ -1,12 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { Roads, ScenarioList, Strategy } from "../lib/api";
+import type { CopilotStatus, Roads, ScenarioList, Strategy } from "../lib/api";
 import { api } from "../lib/api";
 import { clock } from "../lib/clock";
 import { STRATEGY_NAME, title } from "../lib/format";
 import { STRATEGY_COLOR } from "../lib/theme";
-import { useRuns } from "../lib/useRuns";
+import { useFetch, useRuns } from "../lib/useRuns";
 import { CityMap } from "../map/CityMap";
 import type { Selection } from "../map/layers";
+import { Copilot } from "../components/Copilot";
 import { DetailCard } from "../components/DetailCard";
 import { DispatchFeed } from "../components/DispatchFeed";
 import { KpiStrip } from "../components/KpiStrip";
@@ -15,10 +16,14 @@ import { OnTimeChart } from "../components/OnTimeChart";
 import { Timeline } from "../components/Timeline";
 import { Button, field, label, Notice, Section } from "../components/ui";
 
-type Props = { scenarios: ScenarioList | null; roads: Roads | null; apiError: string | null; runId: number | null };
+type Props = { scenarios: ScenarioList | null; roads: Roads | null; apiError: string | null; runId: number | null; demo: boolean };
 
-export function Live({ scenarios, roads, apiError, runId }: Props) {
+// The 60-second demo: one simulated hour of the `demo` scenario at 60x. Script: docs/demo.md
+const DEMO = { scenario: "demo", strategy: "insertion" as Strategy, seed: 42, speed: 60 as const, simSeconds: 3600 };
+
+export function Live({ scenarios, roads, apiError, runId, demo }: Props) {
   const run = useRuns(runId ? [runId] : []);
+  const copilot: CopilotStatus | null = useFetch(api.copilot).data; // hidden unless the backend says it is on
   const index = run.indexes?.[0] ?? null;
   const status = run.statuses[0];
 
@@ -41,27 +46,33 @@ export function Live({ scenarios, roads, apiError, runId }: Props) {
   useEffect(() => {
     setSelection(null);
     setFollow(false);
-    if (index) clock.load(index.data.window.start, index.data.window.end);
-    else clock.load(0, 0);
+    if (index) {
+      clock.load(index.data.window.start, index.data.window.end);
+      if (demo && index.data.scenario === DEMO.scenario) clock.playFor(DEMO.speed, DEMO.simSeconds);
+    } else clock.load(0, 0);
     return () => clock.pause();
-  }, [index]);
+  }, [index, demo]);
 
   const scenario = scenarios?.scenarios.find((s) => s.name === (index?.data.scenario ?? form.scenario));
   const speedScale = scenario?.speed_scale ?? 1;
   const waiting = !!runId && !index && !run.error;
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
+  async function start(scenario: string, strategy: Strategy, seed: number, isDemo = false) {
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const { run_id } = await api.createRun(form.scenario, form.strategy, Number(form.seed));
-      location.hash = `#/live?run=${run_id}`;
+      const { run_id } = await api.createRun(scenario, strategy, seed);
+      location.hash = `#/live?run=${run_id}${isDemo ? "&demo=1" : ""}`;
     } catch (err) {
       setSubmitError((err as Error).message);
     } finally {
       setSubmitting(false);
     }
+  }
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    start(form.scenario, form.strategy, Number(form.seed));
   }
 
   const select = (s: Selection) => {
@@ -101,10 +112,18 @@ export function Live({ scenarios, roads, apiError, runId }: Props) {
               <Button primary type="submit" className="w-full" disabled={!scenarios || submitting || waiting}>
                 {waiting ? "Simulating…" : "Run simulation"}
               </Button>
+              <Button
+                className="w-full"
+                disabled={!scenarios || submitting || waiting}
+                onClick={() => start(DEMO.scenario, DEMO.strategy, DEMO.seed, true)}
+              >
+                Play 60-second demo
+              </Button>
             </form>
             <p className="mt-2 text-xs text-muted">{scenarios?.scenarios.find((s) => s.name === form.scenario)?.description}</p>
             {submitError && <p role="alert" className="mt-2 text-xs text-late">{submitError}</p>}
           </Section>
+          {copilot?.enabled && index && <Copilot status={copilot} runId={index.data.run_id} onSelect={select} />}
           <Section title="On-time so far">
             {index ? (
               <OnTimeChart

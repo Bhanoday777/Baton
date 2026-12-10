@@ -8,7 +8,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 
-from app.api import benchmarks, health, network, runs, scenarios
+from app.api import benchmarks, copilot, health, network, runs, scenarios
 from app.db import repository
 from app.db.session import DatabaseUnavailable
 
@@ -46,5 +46,5 @@ def database_down(_: Request, exc: OperationalError):
     return JSONResponse({"detail": "database unreachable; see /api/health"}, status_code=503)
 
 
-for module in (health, network, scenarios, runs, benchmarks):
+for module in (health, network, scenarios, runs, benchmarks, copilot):
     app.include_router(module.router, prefix="/api")

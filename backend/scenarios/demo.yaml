@@ -1,0 +1,15 @@
+name: demo
+description: 60-second demo. A SIMULATED dinner rush from 19:00 with a road closure, riders dropping out and a store outage. Not part of the benchmarks.
+start: "19:00"
+end: "19:50"          # the UI demo plays 19:00-20:00 at 60x, which is 60 real seconds
+fleet: {riders: 20, capacity: 4}
+demand:
+  surges:
+    - {start: "19:00", end: "19:50", multiplier: 1.2}
+disruptions:
+  # second 12: same closure as the road_closure scenario (it must not trap a store, see tests)
+  - {type: road_closure, start: "19:12", end: "19:35", lat: 12.9352, lon: 77.6208, radius_m: 450, classes: [primary, secondary], label: main roads west of Koramangala store}
+  # second 25
+  - {type: rider_dropout, start: "19:25", count: 3}
+  # second 38 (HSR, not a farther store: re-homed orders from a distant zone leave a very long tail)
+  - {type: store_outage, store: hsr, start: "19:38", end: "19:44"}

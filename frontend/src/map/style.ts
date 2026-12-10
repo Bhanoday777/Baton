@@ -10,7 +10,7 @@ export const MAP_STYLE: StyleSpecification = {
       type: "vector",
       url: "https://tiles.openfreemap.org/planet",
       attribution:
-        '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://openmaptiles.org">OpenMapTiles</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     },
   },
   layers: [

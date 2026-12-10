@@ -32,7 +32,7 @@ test("Live loads with its map, panels and data labels", async ({ page }) => {
   await expect(page.getByText("Baton", { exact: true })).toBeVisible();
   await expect(page.getByText("Simulating", { exact: true })).toBeVisible();
   await expect(page.getByTestId("map").locator("canvas").first()).toBeVisible();
-  await expect(page.getByLabel("Scenario").locator("option")).toHaveCount(6); // from /api/scenarios
+  await expect(page.getByLabel("Scenario").locator("option")).toHaveCount(7); // from /api/scenarios: six benchmarked + demo
   await expect(page.getByRole("complementary", { name: "Dispatch feed" })).toBeVisible();
   await expect(page.getByText(/traffic is SIMULATED/i)).toBeVisible();
   // no run yet: nothing to play, and no invented numbers
@@ -83,6 +83,15 @@ test("Scrubbing fills the KPIs and feed; a feed row opens details", async ({ pag
   await expect(card).toBeHidden();
 });
 
+test("The 60-second demo starts playing by itself at 60x", async ({ page }) => {
+  await page.goto("/#/live");
+  await page.getByRole("button", { name: "Play 60-second demo" }).click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible({ timeout: 120_000 });
+  await expect(page.getByRole("button", { name: "60×" })).toHaveAttribute("aria-pressed", "true");
+  // no timing assumption beyond "it moves": headless software rendering draws only a few frames a second
+  await expect.poll(() => seconds(page), { timeout: 60_000 }).toBeGreaterThan(19 * 3600 + 30);
+});
+
 test("Compare shows two synchronized maps and a results table", async ({ page }) => {
   await page.goto("/#/compare");
   await page.getByRole("button", { name: "Compare", exact: true }).click(); // greedy + insertion by default
@@ -94,6 +103,32 @@ test("Compare shows two synchronized maps and a results table", async ({ page })
   await page.getByLabel("Timeline").fill(String(20 * 3600)); // one clock drives both
   await expect(page.getByTestId("kpi-on-time")).toHaveCount(2);
   for (const kpi of await page.getByTestId("kpi-on-time").all()) await expect(kpi).toHaveText(/\d+\.\d%/);
+});
+
+test("Ops copilot: hidden when off; when on, shows the answer and its cited rows", async ({ page }) => {
+  // The model is stubbed at the network edge: this checks the panel, not an LLM.
+  let enabled = false;
+  await page.route("**/api/copilot", (r) =>
+    r.fulfill({ json: { enabled, provider: enabled ? "ollama" : null, model: enabled ? "stub" : null, detail: null } }),
+  );
+  await page.route("**/api/runs/*/ask", (r) =>
+    r.fulfill({
+      json: {
+        answered: true, answer: "The queue grew [M660].", message: null, tool_calls: [],
+        citations: [{ id: "M660", time: "19:00", t: 19 * 3600, queued: 12 }],
+      },
+    }),
+  );
+  await loadRun(page);
+  await expect(page.getByText("Ops copilot")).toHaveCount(0);
+
+  enabled = true;
+  await page.reload();
+  await page.getByRole("button", { name: "Ask" }).click();
+  const answer = page.getByTestId("copilot-answer");
+  await expect(answer).toContainText("The queue grew");
+  await answer.getByRole("button", { name: /M660/ }).click(); // a citation jumps to that moment
+  await expect(page.getByTestId("sim-clock")).toHaveText("19:00:00");
 });
 
 test("Benchmarks shows the numbers served by the API", async ({ page, request }) => {

@@ -36,11 +36,11 @@ export default function App() {
   return (
     <div className="flex h-full flex-col">
       <Header page={page} links={links.current} />
-      {page === "live" && <Live {...shared} runId={ids(params.get("run"))[0] ?? null} />}
+      {page === "live" && <Live {...shared} runId={ids(params.get("run"))[0] ?? null} demo={params.get("demo") === "1"} />}
       {page === "compare" && <Compare {...shared} runIds={ids(params.get("runs")).slice(0, 3)} />}
       {page === "benchmarks" && <Benchmarks />}
       <footer className="shrink-0 border-t border-hair bg-bar px-4 py-1 font-cond text-[10px] uppercase tracking-[0.14em] text-muted">
-        Map data © OpenStreetMap contributors, tiles by OpenFreeMap. Stores and orders are SAMPLE data; traffic is SIMULATED.
+        Map data © OpenStreetMap contributors. Tiles by OpenFreeMap, © OpenMapTiles. Stores and orders are SAMPLE data; traffic is SIMULATED.
       </footer>
     </div>
   );

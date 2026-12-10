@@ -186,6 +186,24 @@ The literal reading. A 15-hour day takes 15 minutes at 60×, so the timeline scr
 Playback has no snapshot of the dispatcher's intended plan at each moment, so the follow view lists the rider's current
 orders in the order they were later served, labelled "as driven". A later re-plan can differ from what was intended then.
 
+## D33. The demo is a scenario plus a player that stops after one simulated hour
+At 60x one hour is 60 seconds. The simulation itself runs on until the last late order is delivered (well past 20:00),
+so the player pauses rather than the scenario being bent to end on time. `demo` is excluded from the benchmarks.
+
+## D34. CI downloads the road network once and caches it
+The 200-pair routing test needs the real network, which is not committed. CI caches it and sets
+`BATON_REQUIRE_GRAPH=1` and `TEST_DATABASE_URL`, so a missing graph or database fails instead of skipping.
+Browser tests are not in CI: they need the whole stack and several minutes of real simulations.
+
+## D35. Copilot: citations are enforced by the server, not requested in the prompt
+The model gets three read-only tools with validated arguments (no SQL, no choice of run). An answer that cites nothing,
+or cites a row no tool returned, is discarded after one retry. This guarantees the rows are real, not that the model
+reasoned correctly from them, so the UI shows the rows for the reader to check.
+
+## D36. Copilot without an SDK, off by default
+Ollama and Gemini are each one HTTP call, so `httpx` is enough and no provider library is installed. With
+`BATON_COPILOT` unset the endpoint returns 503 and the panel is not rendered.
+
 ## Open: the full-day latency target depends on how fast the laptop is running
 Insertion p95 in the serial pass was at most 37.6 ms on 2026-12-09, but 33-65 ms on 2026-12-10 (5 of 6 scenarios above the
 50 ms target), with unchanged insertion code. A control re-run of `normal` measured p95 57 ms against 32 ms earlier for the

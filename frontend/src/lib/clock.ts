@@ -15,15 +15,20 @@ export function createClock() {
   let speed: Speed = 10;
   let frame = 0;
   let last = 0;
+  let stopAt = Infinity; // one-off auto-pause, used by the demo
   const listeners = new Set<() => void>();
   const emit = () => listeners.forEach((fn) => fn());
 
   function tick(now: number) {
-    // clamp: a backgrounded tab must not jump the simulation forward by minutes
-    const dt = Math.min((now - last) / 1000, 0.1);
+    // Clamp: a backgrounded tab must not jump the simulation forward by minutes. Generous enough that
+    // a slow machine (down to 2 fps) still plays in real time, so the 60-second demo takes 60 seconds.
+    const dt = Math.min((now - last) / 1000, 0.5);
     last = now;
-    t = Math.min(end, t + dt * speed);
-    if (t >= end) playing = false;
+    t = Math.min(end, stopAt, t + dt * speed);
+    if (t >= end || t >= stopAt) {
+      playing = false;
+      stopAt = Infinity;
+    }
     emit();
     if (playing) frame = requestAnimationFrame(tick);
   }
@@ -45,6 +50,7 @@ export function createClock() {
       start = newStart;
       end = newEnd;
       t = newStart;
+      stopAt = Infinity;
       pause();
     },
     play() {
@@ -56,7 +62,16 @@ export function createClock() {
       emit();
     },
     pause,
+    /** Play from the start at `s`x and pause by itself after `simSeconds` of simulated time. */
+    playFor(s: Speed, simSeconds: number) {
+      pause();
+      t = start;
+      speed = s;
+      stopAt = start + simSeconds;
+      this.play();
+    },
     seek(to: number) {
+      stopAt = Infinity; // scrubbing means the viewer has taken over
       t = Math.min(end, Math.max(start, to));
       emit();
     },

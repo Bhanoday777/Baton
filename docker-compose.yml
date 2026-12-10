@@ -43,6 +43,7 @@ services:
       - ./docs:/app/docs:ro      # /api/benchmarks reads docs/benchmarks.json
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     ports: ["${API_PORT:-8000}:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # lets the optional copilot reach Ollama on your machine
     depends_on:
       db: { condition: service_healthy }
 

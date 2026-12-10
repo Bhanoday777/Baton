@@ -7,10 +7,24 @@ SIX = ["dinner_rush", "normal", "rain", "rider_dropout", "road_closure", "store_
 
 
 def test_all_six_scenarios_load():
-    assert sorted(list_scenarios()) == SIX
+    assert sorted(list_scenarios()) == sorted(SIX + ["demo"])
     for n in SIX:
         s = load_scenario(n)
         assert s.name == n and s.end_s > s.start_s
+
+
+def test_demo_script_happens_inside_the_minute_that_is_played():
+    """The UI plays 19:00-20:00 at 60x (60 s), so every scripted event must fall inside that hour."""
+    s = load_scenario("demo")
+    assert s.start_s == 19 * 3600 and s.end_s <= s.start_s + 3600
+    starts = [d.start for d in s.disruptions]
+    assert starts == sorted(starts) and len({d.type for d in s.disruptions}) == 3, "one of each disruption, in order"
+    assert all(getattr(d, "end", None) is None or d.end <= s.start_s + 3600 for d in s.disruptions)
+
+
+def test_the_benchmark_covers_the_six_scenarios_and_not_the_demo():
+    import bench
+    assert bench.benchmark_scenarios() == SIX
 
 
 def test_riders_per_store_sums_to_fleet():

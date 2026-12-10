@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT.parent / "docs"
 RAW = ROOT / "bench_runs.jsonl"          # one line per finished run; makes the batch resumable
 STRATEGIES = ["greedy", "insertion", "ortools"]
+NOT_BENCHMARKED = {"demo"}     # a 50-minute presentation script, not a test of the strategies
 TARGET_P95_MS = 50.0
 TARGET_DAY_S = 60.0
 
@@ -289,6 +290,12 @@ def render(data: dict) -> str:
 
 
 # ----------------------------------------------------------------------------- driver
+def benchmark_scenarios() -> list[str]:
+    sys.path.insert(0, str(ROOT))
+    from engine.scenarios import list_scenarios
+    return [s for s in list_scenarios() if s not in NOT_BENCHMARKED]
+
+
 def _read_raw() -> dict:
     out = {}
     if RAW.exists():
@@ -300,10 +307,8 @@ def _read_raw() -> dict:
 
 
 def main(argv=None) -> int:
-    sys.path.insert(0, str(ROOT))
-    from engine.scenarios import list_scenarios
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scenarios", nargs="*", default=list_scenarios())
+    ap.add_argument("--scenarios", nargs="*", default=benchmark_scenarios())
     ap.add_argument("--strategies", nargs="*", default=STRATEGIES)
     ap.add_argument("--seeds", nargs="*", type=int, default=[1, 2, 3])
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))

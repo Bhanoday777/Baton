@@ -161,6 +161,10 @@ export type Benchmarks = {
   serial_insertion: BenchRun[];
 };
 
+export type CopilotStatus = { enabled: boolean; provider: string | null; model: string | null; detail: string | null };
+export type CopilotRow = { id: string; time: string; t: number; order?: number; rider?: number; [k: string]: unknown };
+export type CopilotAnswer = { answered: boolean; answer: string | null; citations: CopilotRow[]; message: string | null };
+
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);
@@ -195,4 +199,6 @@ export const api = {
     post<{ run_ids: number[] }>("/api/compare", { scenario, seed, strategies }),
   run: (id: number) => request<RunStatus>(`/api/runs/${id}`),
   playback: (id: number) => request<Playback>(`/api/runs/${id}/playback`),
+  copilot: () => request<CopilotStatus>("/api/copilot"),
+  ask: (id: number, question: string) => post<CopilotAnswer>(`/api/runs/${id}/ask`, { question }),
 };
