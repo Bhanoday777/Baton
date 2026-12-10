@@ -15,7 +15,7 @@ def scenarios() -> ScenarioList:
         s = load_scenario(name)
         out.append(ScenarioInfo(
             name=name, description=s.description, start=s.start, end=s.end,
-            riders=s.fleet.riders, capacity=s.fleet.capacity,
+            riders=s.fleet.riders, capacity=s.fleet.capacity, speed_scale=s.traffic.speed_scale,
             disruptions=[DisruptionInfo(type=d.type, start=d.start, end=getattr(d, "end", None))
                          for d in s.disruptions]))
     return ScenarioList(scenarios=out, strategies=available())

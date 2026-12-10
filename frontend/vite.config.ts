@@ -7,5 +7,6 @@ const target = process.env.VITE_API_PROXY ?? "http://localhost:8000";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  worker: { format: "es" },
   server: { port: 5173, proxy: { "/api": { target, changeOrigin: true } } },
 });

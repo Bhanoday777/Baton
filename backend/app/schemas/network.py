@@ -8,6 +8,18 @@ class BBoxModel(BaseModel):
     west: float
 
 
+class Road(BaseModel):
+    major: bool
+    path: list[tuple[float, float]]
+
+
+class Roads(BaseModel):
+    notice: str
+    major_multiplier: list[float]
+    other_multiplier: list[float]
+    roads: list[Road]
+
+
 class NetworkInfo(BaseModel):
     bbox: BBoxModel
     cached: bool

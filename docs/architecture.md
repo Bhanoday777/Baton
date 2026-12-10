@@ -31,3 +31,12 @@ GET /api/runs/{id}/playback <--- repository.load_playback <--- metric_snapshots,
 ```
 `app/api/` holds the routes, `app/db/repository.py` is the only place that talks SQL, `migrations/` holds the schema.
 
+## Phase 5: web UI
+
+```
+/api/scenarios, /api/runs, /api/compare ----> pages/ (Live, Compare, Benchmarks)
+/api/runs/{id}/playback --> lib/timeline.ts ("what happened by time t?") --> components/ (KPIs, feed, cards)
+/api/network/roads -------------------------> map/layers.ts (deck.gl) <-- lib/clock.ts (animation frames)
+OpenFreeMap tiles --------------------------> map/style.ts (MapLibre basemap)
+```
+No routing or dispatch logic in the browser: it interpolates positions between recorded `[lon, lat, t]` waypoints.

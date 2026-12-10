@@ -23,6 +23,7 @@ class ScenarioInfo(BaseModel):
     end: int
     riders: int
     capacity: int
+    speed_scale: float = Field(description="SIMULATED slowdown on every road for the whole run")
     disruptions: list[DisruptionInfo]
 
 

@@ -25,6 +25,7 @@ def test_list_scenarios(api):
     assert s["name"] == "mini" and s["description"]
     assert (s["start"], s["end"], s["riders"], s["capacity"]) == (17 * 3600, 18 * 3600, 6, 3)
     assert s["disruptions"] == []
+    assert s["speed_scale"] == 1.0
 
 
 # ---------------------------------------------------------------- runs

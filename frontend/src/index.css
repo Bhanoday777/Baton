@@ -19,3 +19,28 @@
 
 html, body, #root { height: 100%; }
 body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }
+
+:root { color-scheme: dark; }
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 1px; }
+
+/* Press feedback only; nothing else on this screen moves unless the simulation does. */
+.press { transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1); }
+.press:active:not(:disabled) { transform: scale(0.97); }
+
+/* The detail card appears where you clicked something, so it eases in briefly. */
+.enter { transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+@starting-style { .enter { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .press { transition: none; }
+  @starting-style { .enter { transform: none; } }
+}
+
+/* The scrubber sits invisibly over the demand histogram; the playhead line is drawn separately. */
+.scrubber { appearance: none; background: transparent; margin: 0; cursor: pointer; }
+.scrubber:disabled { cursor: default; }
+.scrubber::-webkit-slider-thumb { appearance: none; width: 12px; height: 44px; background: transparent; }
+.scrubber::-moz-range-thumb { width: 12px; height: 44px; background: transparent; border: 0; }
+
+/* MapLibre attribution in the house style. */
+.maplibregl-ctrl-attrib { background: var(--color-bar) !important; color: var(--color-muted); font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: var(--color-muted) !important; }

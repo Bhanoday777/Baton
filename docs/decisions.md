@@ -170,6 +170,22 @@ reachable from just 2 of 17,691 nodes, so its orders waited until 21:00 under ev
 requires every store to stay reachable both ways in every scenario. All `road_closure` results were re-run; mean on-time went
 greedy 74.5 -> 82.4, insertion 76.4 -> 84.6, OR-Tools 67.9 -> 83.6. D26's timings were measured on the old closure.
 
+## D29. `/api/network/roads` added for the congestion map
+The brief wants roads coloured by congestion, and the frontend must not own traffic logic. The backend sends road shapes
+once (~1.9 MB, ~every street once) plus its 24 hourly multipliers; the browser only picks a colour. Closed roads are not
+drawn differently yet: a closure shows in the dispatch feed and on the timeline.
+
+## D30. The playback clock lives outside React
+Map layers are pushed to deck.gl on every animation frame; text panels subscribe at no more than ~8 updates per second.
+Re-rendering the React tree at 60 fps would spend the frame budget on panels nobody can read that fast.
+
+## D31. 1×/10×/60× are simulated seconds per real second
+The literal reading. A 15-hour day takes 15 minutes at 60×, so the timeline scrubber is how you jump to the dinner peak.
+
+## D32. A rider's "plan" in the UI is what was actually driven
+Playback has no snapshot of the dispatcher's intended plan at each moment, so the follow view lists the rider's current
+orders in the order they were later served, labelled "as driven". A later re-plan can differ from what was intended then.
+
 ## Open: the full-day latency target depends on how fast the laptop is running
 Insertion p95 in the serial pass was at most 37.6 ms on 2026-12-09, but 33-65 ms on 2026-12-10 (5 of 6 scenarios above the
 50 ms target), with unchanged insertion code. A control re-run of `normal` measured p95 57 ms against 32 ms earlier for the
