@@ -1,0 +1,63 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-baton}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-baton_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-baton}
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-baton} -d ${POSTGRES_DB:-baton}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Throwaway database for the API tests: `docker compose --profile test up -d --wait db-test`
+  db-test:
+    image: postgis/postgis:16-3.4
+    profiles: [test]
+    environment:
+      POSTGRES_USER: baton
+      POSTGRES_PASSWORD: baton_test
+      POSTGRES_DB: baton_test
+    ports: ["${POSTGRES_TEST_PORT:-5434}:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      # -h 127.0.0.1: the init-time server only listens on the socket, so this waits for the real one
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U baton -d baton_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      BATON_DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+      - ./backend:/app/backend   # dev: live code
+      - ./docs:/app/docs:ro      # /api/benchmarks reads docs/benchmarks.json
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports: ["${API_PORT:-8000}:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    image: node:22-alpine
+    working_dir: /app/frontend
+    environment:
+      VITE_API_PROXY: http://api:8000
+    volumes:
+      - ./frontend:/app/frontend
+      - web_node_modules:/app/frontend/node_modules
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0"
+    ports: ["${WEB_PORT:-5173}:5173"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  web_node_modules:
