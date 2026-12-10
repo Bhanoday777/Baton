@@ -42,3 +42,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Generated
+backend/cache/
+backend/bench_runs.jsonl
