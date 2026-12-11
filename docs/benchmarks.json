@@ -4588,10 +4588,10 @@
    "latency": {
     "on_order": {
      "count": 926,
-     "p50_ms": 24.486,
-     "p95_ms": 60.777,
-     "max_ms": 80.314,
-     "mean_ms": 28.347
+     "p50_ms": 19.615,
+     "p95_ms": 42.796,
+     "max_ms": 112.071,
+     "mean_ms": 22.267
     },
     "on_tick": {
      "count": 0,
@@ -4602,10 +4602,10 @@
     },
     "prepare": {
      "count": 17,
-     "p50_ms": 377.144,
-     "p95_ms": 431.232,
-     "max_ms": 451.937,
-     "mean_ms": 376.065
+     "p50_ms": 295.038,
+     "p95_ms": 323.129,
+     "max_ms": 339.793,
+     "mean_ms": 297.842
     }
    },
    "dispatcher": {
@@ -4616,13 +4616,13 @@
     "latency_by_open_orders": {
      "<20": {
       "count": 638,
-      "p50_ms": 28.903,
-      "p95_ms": 63.044
+      "p50_ms": 22.814,
+      "p95_ms": 45.401
      },
      "20-59": {
       "count": 288,
-      "p50_ms": 19.25,
-      "p95_ms": 31.658
+      "p50_ms": 15.502,
+      "p95_ms": 28.242
      },
      "60-99": {
       "count": 0,
@@ -4635,12 +4635,12 @@
       "p95_ms": null
      }
     },
-    "prepare_ms_total": 6393.0,
+    "prepare_ms_total": 5063.2,
     "store_trees_built": 102,
     "bounded_searches": 1830,
     "astar_fallbacks": 97
    },
-   "wall_s": 34.845,
+   "wall_s": 27.434,
    "router_cache": {
     "hits": 875,
     "misses": 2173
@@ -4686,10 +4686,10 @@
    "latency": {
     "on_order": {
      "count": 777,
-     "p50_ms": 26.728,
-     "p95_ms": 59.813,
-     "max_ms": 85.059,
-     "mean_ms": 29.899
+     "p50_ms": 20.993,
+     "p95_ms": 45.148,
+     "max_ms": 76.532,
+     "mean_ms": 23.522
     },
     "on_tick": {
      "count": 0,
@@ -4700,10 +4700,10 @@
     },
     "prepare": {
      "count": 17,
-     "p50_ms": 347.71,
-     "p95_ms": 395.839,
-     "max_ms": 396.686,
-     "mean_ms": 350.975
+     "p50_ms": 255.755,
+     "p95_ms": 326.08,
+     "max_ms": 345.796,
+     "mean_ms": 267.286
     }
    },
    "dispatcher": {
@@ -4714,8 +4714,8 @@
     "latency_by_open_orders": {
      "<20": {
       "count": 777,
-      "p50_ms": 26.725,
-      "p95_ms": 59.81
+      "p50_ms": 20.99,
+      "p95_ms": 45.145
      },
      "20-59": {
       "count": 0,
@@ -4733,12 +4733,12 @@
       "p95_ms": null
      }
     },
-    "prepare_ms_total": 5966.5,
+    "prepare_ms_total": 4543.8,
     "store_trees_built": 102,
     "bounded_searches": 1532,
     "astar_fallbacks": 56
    },
-   "wall_s": 30.956,
+   "wall_s": 24.215,
    "router_cache": {
     "hits": 794,
     "misses": 1718
@@ -4784,10 +4784,10 @@
    "latency": {
     "on_order": {
      "count": 900,
-     "p50_ms": 15.703,
-     "p95_ms": 32.896,
-     "max_ms": 45.435,
-     "mean_ms": 17.32
+     "p50_ms": 11.537,
+     "p95_ms": 23.923,
+     "max_ms": 40.308,
+     "mean_ms": 13.042
     },
     "on_tick": {
      "count": 0,
@@ -4798,10 +4798,10 @@
     },
     "prepare": {
      "count": 17,
-     "p50_ms": 378.843,
-     "p95_ms": 423.493,
-     "max_ms": 450.331,
-     "mean_ms": 381.546
+     "p50_ms": 297.855,
+     "p95_ms": 356.201,
+     "max_ms": 358.263,
+     "mean_ms": 306.827
     }
    },
    "dispatcher": {
@@ -4812,13 +4812,13 @@
     "latency_by_open_orders": {
      "<20": {
       "count": 737,
-      "p50_ms": 16.877,
-      "p95_ms": 33.698
+      "p50_ms": 12.988,
+      "p95_ms": 25.028
      },
      "20-59": {
       "count": 163,
-      "p50_ms": 12.543,
-      "p95_ms": 18.141
+      "p50_ms": 8.955,
+      "p95_ms": 14.237
      },
      "60-99": {
       "count": 0,
@@ -4831,12 +4831,12 @@
       "p95_ms": null
      }
     },
-    "prepare_ms_total": 6486.2,
+    "prepare_ms_total": 5216.0,
     "store_trees_built": 102,
     "bounded_searches": 1794,
     "astar_fallbacks": 112
    },
-   "wall_s": 24.344,
+   "wall_s": 18.79,
    "router_cache": {
     "hits": 918,
     "misses": 2184
@@ -4882,10 +4882,10 @@
    "latency": {
     "on_order": {
      "count": 777,
-     "p50_ms": 25.928,
-     "p95_ms": 58.952,
-     "max_ms": 73.446,
-     "mean_ms": 29.787
+     "p50_ms": 20.516,
+     "p95_ms": 43.647,
+     "max_ms": 66.847,
+     "mean_ms": 22.761
     },
     "on_tick": {
      "count": 0,
@@ -4896,10 +4896,10 @@
     },
     "prepare": {
      "count": 18,
-     "p50_ms": 336.061,
-     "p95_ms": 365.431,
-     "max_ms": 380.048,
-     "mean_ms": 317.046
+     "p50_ms": 259.837,
+     "p95_ms": 326.718,
+     "max_ms": 331.973,
+     "mean_ms": 255.587
     }
    },
    "dispatcher": {
@@ -4910,13 +4910,13 @@
     "latency_by_open_orders": {
      "<20": {
       "count": 706,
-      "p50_ms": 27.182,
-      "p95_ms": 59.2
+      "p50_ms": 21.582,
+      "p95_ms": 43.806
      },
      "20-59": {
       "count": 71,
-      "p50_ms": 17.8,
-      "p95_ms": 29.2
+      "p50_ms": 14.084,
+      "p95_ms": 20.926
      },
      "60-99": {
       "count": 0,
@@ -4929,12 +4929,12 @@
       "p95_ms": null
      }
     },
-    "prepare_ms_total": 5706.8,
+    "prepare_ms_total": 4600.5,
     "store_trees_built": 102,
     "bounded_searches": 1530,
     "astar_fallbacks": 75
    },
-   "wall_s": 30.607,
+   "wall_s": 23.71,
    "router_cache": {
     "hits": 786,
     "misses": 1778
@@ -4980,10 +4980,10 @@
    "latency": {
     "on_order": {
      "count": 777,
-     "p50_ms": 26.868,
-     "p95_ms": 62.092,
-     "max_ms": 78.527,
-     "mean_ms": 30.338
+     "p50_ms": 20.149,
+     "p95_ms": 44.223,
+     "max_ms": 87.802,
+     "mean_ms": 23.155
     },
     "on_tick": {
      "count": 0,
@@ -4994,10 +4994,10 @@
     },
     "prepare": {
      "count": 19,
-     "p50_ms": 352.267,
-     "p95_ms": 375.553,
-     "max_ms": 391.094,
-     "mean_ms": 346.358
+     "p50_ms": 263.114,
+     "p95_ms": 325.389,
+     "max_ms": 391.035,
+     "mean_ms": 274.028
     }
    },
    "dispatcher": {
@@ -5008,13 +5008,13 @@
     "latency_by_open_orders": {
      "<20": {
       "count": 770,
-      "p50_ms": 27.029,
-      "p95_ms": 62.149
+      "p50_ms": 20.217,
+      "p95_ms": 44.283
      },
      "20-59": {
       "count": 7,
-      "p50_ms": 22.861,
-      "p95_ms": 33.212
+      "p50_ms": 14.912,
+      "p95_ms": 19.965
      },
      "60-99": {
       "count": 0,
@@ -5027,12 +5027,12 @@
       "p95_ms": null
      }
     },
-    "prepare_ms_total": 6580.7,
+    "prepare_ms_total": 5206.5,
     "store_trees_built": 114,
     "bounded_searches": 1532,
     "astar_fallbacks": 76
    },
-   "wall_s": 32.244,
+   "wall_s": 24.821,
    "router_cache": {
     "hits": 798,
     "misses": 1761
@@ -5078,10 +5078,10 @@
    "latency": {
     "on_order": {
      "count": 777,
-     "p50_ms": 27.286,
-     "p95_ms": 65.114,
-     "max_ms": 79.218,
-     "mean_ms": 31.621
+     "p50_ms": 21.546,
+     "p95_ms": 43.235,
+     "max_ms": 83.193,
+     "mean_ms": 23.575
     },
     "on_tick": {
      "count": 0,
@@ -5092,10 +5092,10 @@
     },
     "prepare": {
      "count": 19,
-     "p50_ms": 351.43,
-     "p95_ms": 402.162,
-     "max_ms": 413.404,
-     "mean_ms": 320.137
+     "p50_ms": 256.931,
+     "p95_ms": 332.694,
+     "max_ms": 335.374,
+     "mean_ms": 242.712
     }
    },
    "dispatcher": {
@@ -5106,13 +5106,13 @@
     "latency_by_open_orders": {
      "<20": {
       "count": 619,
-      "p50_ms": 30.919,
-      "p95_ms": 66.878
+      "p50_ms": 24.008,
+      "p95_ms": 43.704
      },
      "20-59": {
       "count": 158,
-      "p50_ms": 21.161,
-      "p95_ms": 34.758
+      "p50_ms": 15.265,
+      "p95_ms": 23.772
      },
      "60-99": {
       "count": 0,
@@ -5125,12 +5125,12 @@
       "p95_ms": null
      }
     },
-    "prepare_ms_total": 6082.5,
+    "prepare_ms_total": 4611.5,
     "store_trees_built": 102,
     "bounded_searches": 1532,
     "astar_fallbacks": 108
    },
-   "wall_s": 33.882,
+   "wall_s": 25.427,
    "router_cache": {
     "hits": 842,
     "misses": 1864

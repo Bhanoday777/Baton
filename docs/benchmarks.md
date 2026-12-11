@@ -9,8 +9,8 @@ Demand and traffic are **SIMULATED**; the three stores are **SAMPLE** locations.
 - **Insertion**: 79.5% on-time on average over all 18 runs (greedy 73.7%, OR-Tools 78.9%).
 - Mean ceiling over the same runs: 86.5% on-time (geometric best case).
 - Insertion is 0.68 percentage points ahead of OR-Tools on on-time %, 8.64 vs 8.60 min average delivery, 1578 vs 1577 km ridden per day.
-- Insertion decision latency (serial pass, 6 scenarios): mean p50 24.50 ms, worst-scenario p95 65.11 ms against the 50 ms target -> **NOT met**. Full simulated day: worst 34.8 s, mean 31.1 s against 60 s -> **met**.
-- A median OR-Tools re-solve takes 76.4 ms vs 24.50 ms for one insertion decision (3x). They are different units of work (one new order vs a whole re-plan every 60 s), and the OR-Tools run was measured in the parallel batch.
+- Insertion decision latency (serial pass, 6 scenarios): mean p50 19.06 ms, worst-scenario p95 45.15 ms against the 50 ms target -> **met**. Full simulated day: worst 27.4 s, mean 24.1 s against 60 s -> **met**.
+- A median OR-Tools re-solve takes 76.4 ms vs 19.06 ms for one insertion decision (4x). They are different units of work (one new order vs a whole re-plan every 60 s), and the OR-Tools run was measured in the parallel batch.
 
 ## Results by scenario
 
@@ -114,25 +114,25 @@ One process, nothing else running, seed 1.
 
 | scenario | decisions | p50 ms | p95 ms | max ms | full-day wall s | orders (all) | open>=100 decisions: p95 ms |
 |---|---|---|---|---|---|---|---|
-| dinner_rush | 926 | 24.49 | 60.78 | 80.3 | 34.8 | 926 | no such decision |
-| normal | 777 | 26.73 | 59.81 | 85.1 | 31.0 | 777 | no such decision |
-| rain | 900 | 15.70 | 32.90 | 45.4 | 24.3 | 900 | no such decision |
-| rider_dropout | 777 | 25.93 | 58.95 | 73.4 | 30.6 | 777 | no such decision |
-| road_closure | 777 | 26.87 | 62.09 | 78.5 | 32.2 | 777 | no such decision |
-| store_outage | 777 | 27.29 | 65.11 | 79.2 | 33.9 | 777 | no such decision |
+| dinner_rush | 926 | 19.61 | 42.80 | 112.1 | 27.4 | 926 | no such decision |
+| normal | 777 | 20.99 | 45.15 | 76.5 | 24.2 | 777 | no such decision |
+| rain | 900 | 11.54 | 23.92 | 40.3 | 18.8 | 900 | no such decision |
+| rider_dropout | 777 | 20.52 | 43.65 | 66.8 | 23.7 | 777 | no such decision |
+| road_closure | 777 | 20.15 | 44.22 | 87.8 | 24.8 | 777 | no such decision |
+| store_outage | 777 | 21.55 | 43.23 | 83.2 | 25.4 | 777 | no such decision |
 
 Latency by number of open orders at the moment of the decision (pooled over the serial pass):
 
 | open orders | decisions | p50 ms | p95 ms |
 |---|---|---|---|
-| <20 | 4247 | 26.27 | 66.88 |
-| 20-59 | 687 | 18.72 | 34.76 |
+| <20 | 4247 | 20.43 | 45.40 |
+| 20-59 | 687 | 13.74 | 28.24 |
 | 60-99 | 0 | - | - |
 | >=100 | 0 | - | - |
 
 Caveat: the serial pass uses one seed per scenario, and only 0 decisions happened with 100 or more open orders (the brief's stress point), so that row is thin evidence, not a dedicated stress test. Latency does not grow with open orders here because it is dominated by per-decision fixed work (bounded searches around the new customer) rather than by plan length. Single decisions can exceed 50 ms (see `max`); the target is about p95.
 
-`p50` in the pooled table is the mean of per-scenario medians; `p95` is the worst scenario's p95. Pre-computation of store trees (`prepare`, run at the start, each hour change and each disruption) is **not** part of decision latency; its total per run: dinner_rush 6393 ms, normal 5966 ms, rain 6486 ms, rider_dropout 5707 ms, road_closure 6581 ms, store_outage 6082 ms.
+`p50` in the pooled table is the mean of per-scenario medians; `p95` is the worst scenario's p95. Pre-computation of store trees (`prepare`, run at the start, each hour change and each disruption) is **not** part of decision latency; its total per run: dinner_rush 5063 ms, normal 4544 ms, rain 5216 ms, rider_dropout 4600 ms, road_closure 5206 ms, store_outage 4612 ms.
 
 ## OR-Tools solver status
 

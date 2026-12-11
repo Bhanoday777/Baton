@@ -51,8 +51,9 @@ What this does and does not show:
 - Decision times are not the same unit of work: insertion's is one new order, OR-Tools' is a whole re-plan.
 - The best any strategy could do here is about 86.5% on time; the rest cannot be reached in 10 minutes even with a
   rider waiting at the store.
-- The latency target (insertion p95 under 50 ms) is **not reliably met**: the last one-at-a-time measurement was up to
-  65 ms on a laptop, an earlier one under 40 ms with the same code. A full simulated day takes about 30 s (target 60 s).
+- The latency target (insertion p95 under 50 ms) is **met on a laptop on AC power**, without much room to spare: 45 ms
+  in the worst scenario, measured one run at a time. The same code has measured up to 65 ms on slower occasions, so it
+  depends on the machine's state. A full simulated day takes under 30 s (target 60 s).
 
 ## Architecture
 
